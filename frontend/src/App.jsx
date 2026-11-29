@@ -236,7 +236,7 @@ function App() {
 
           {medicines.length > 0 && (
             <section className="results-section">
-              <h2>Search Results</h2>
+              <h2>Search Results ({medicines.length})</h2>
 
               <div className="medicine-list">
                 {medicines.map((medicine) => (
