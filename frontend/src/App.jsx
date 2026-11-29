@@ -230,7 +230,7 @@ function App() {
 
           {searched && medicines.length === 0 && !searchError && (
             <p className="empty-message">
-              No medicines found. Try another medicine name.
+              No medicines found for "{query}". Try another medicine name.
             </p>
           )}
 
