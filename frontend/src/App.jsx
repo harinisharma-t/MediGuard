@@ -198,6 +198,14 @@ function App() {
               onChange={(event) => setQuery(event.target.value)}
               disabled={loading}
             />
+            <button
+  type="button"
+  onClick={() => setQuery('')}
+  disabled={loading || !query}
+  aria-label="Clear search"
+>
+  ×
+</button>
 
             <button
               className="primary-button"
