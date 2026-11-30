@@ -200,7 +200,7 @@ function App() {
             />
             <button
   type="button"
-  onClick={() => setQuery('')}
+  onClick={clearSearch}
   disabled={loading || !query}
   aria-label="Clear search"
 >
