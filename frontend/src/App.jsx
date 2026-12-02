@@ -213,6 +213,7 @@ function App() {
   <button
     type="button"
     onClick={() => searchInputRef.current?.focus()}
+    className="primary-button"
   >
     Search Again
   </button>
