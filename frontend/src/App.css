@@ -396,3 +396,20 @@ footer {
 .selected-medicine-item:last-child {
   border-bottom: none;
 }
+.search-form:has(.search-icon) {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.search-form:has(.search-icon) input {
+  padding-left: 42px;
+}

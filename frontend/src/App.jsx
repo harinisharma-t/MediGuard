@@ -191,6 +191,7 @@ function App() {
           </p>
 
           <form className="search-form" onSubmit={handleSearch}>
+            <span className="search-icon" aria-hidden="true">🔍</span>
             <input
               type="text"
               placeholder="Enter medicine name..."
