@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './App.css'
 
 function App() {
   const [showSearch, setShowSearch] = useState(false)
 
   const [query, setQuery] = useState('')
+  const searchInputRef = useRef(null)
   const [medicines, setMedicines] = useState([])
   const [loading, setLoading] = useState(false)
   const [searchError, setSearchError] = useState('')
@@ -198,6 +199,7 @@ function App() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               disabled={loading}
+              ref={searchInputRef}
             />
             <button
   type="button"
@@ -207,6 +209,14 @@ function App() {
 >
   ×
 </button>
+{medicines.length > 0 && (
+  <button
+    type="button"
+    onClick={() => searchInputRef.current?.focus()}
+  >
+    Search Again
+  </button>
+)}
 
             <button
               className="primary-button"
