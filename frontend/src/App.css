@@ -413,3 +413,8 @@ footer {
 .search-form:has(.search-icon) input {
   padding-left: 42px;
 }
+.search-form:has(input[placeholder="Enter medicine name..."]) input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
