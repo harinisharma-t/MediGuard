@@ -418,3 +418,8 @@ footer {
   border-color: #4f46e5;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
 }
+.search-hint {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #64748b;
+}

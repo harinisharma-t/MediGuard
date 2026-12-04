@@ -202,6 +202,9 @@ function App() {
               disabled={loading}
               ref={searchInputRef}
             />
+            <p className="search-hint">
+  Search using a medicine's generic or brand name.
+</p>
             <button
   type="button"
   onClick={clearSearch}
