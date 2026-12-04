@@ -196,6 +196,7 @@ function App() {
             <input
               type="text"
               placeholder="Enter medicine name..."
+              aria-label="Search medicines"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               disabled={loading}
