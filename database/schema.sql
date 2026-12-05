@@ -14,6 +14,9 @@ CREATE TABLE IF NOT EXISTS drugs (
     generic_name TEXT NOT NULL,
     brand_name TEXT,
     active_ingredient TEXT,
+    rxcui TEXT UNIQUE,
+    product_name TEXT,
+    product_type TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
