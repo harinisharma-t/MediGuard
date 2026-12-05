@@ -136,6 +136,54 @@ def collect_rxnorm_records(limit_per_type=5):
     return records
 
 
+def validate_rxnorm_records(records):
+    """Validate RxNorm records before database insertion."""
+
+    valid_records = []
+    seen_rxcuis = set()
+    rejected_count = 0
+
+    for record in records:
+        rxcui = record.get("rxcui")
+        generic_name = record.get("generic_name")
+        active_ingredient = record.get("active_ingredient")
+        product_name = record.get("product_name")
+        product_type = record.get("tty")
+        brand_name = record.get("brand_name")
+
+        if not all([
+            isinstance(rxcui, str) and rxcui.strip(),
+            isinstance(generic_name, str) and generic_name.strip(),
+            isinstance(active_ingredient, str)
+            and active_ingredient.strip(),
+            isinstance(product_name, str) and product_name.strip(),
+            product_type in ("SCD", "SBD"),
+        ]):
+            rejected_count += 1
+            continue
+
+        if rxcui in seen_rxcuis:
+            rejected_count += 1
+            continue
+
+        if product_type == "SBD" and (
+            not isinstance(brand_name, str) or not brand_name.strip()
+        ):
+            rejected_count += 1
+            continue
+
+        if product_type == "SCD" and brand_name is not None:
+            rejected_count += 1
+            continue
+
+        seen_rxcuis.add(rxcui)
+        valid_records.append(record)
+
+    print("Valid records:", len(valid_records))
+    print("Rejected records:", rejected_count)
+
+    return valid_records
+
 
 def save_to_database(records):
     """Insert RxNorm products without duplicating existing RxCUIs."""
@@ -192,6 +240,7 @@ if __name__ == "__main__":
     print("Starting RxNorm collection...")
 
     records = collect_rxnorm_records(limit_per_type=5)
+    records = validate_rxnorm_records(records)
 
     print("\nCollection completed.")
     print("Valid records collected:", len(records))

@@ -108,3 +108,60 @@ def test_save_to_database(tmp_path, monkeypatch):
     connection.close()
 
     assert count == 1
+
+def test_validate_rxnorm_records():
+    records = [
+        {
+            "generic_name": "dexamethasone",
+            "brand_name": "Dexycu",
+            "active_ingredient": "dexamethasone",
+            "rxcui": "2045409",
+            "product_name": "Dexamethasone Injection [Dexycu]",
+            "tty": "SBD",
+        },
+        {
+            "generic_name": "",
+            "brand_name": None,
+            "active_ingredient": "",
+            "rxcui": "123",
+            "product_name": "Invalid medicine",
+            "tty": "SCD",
+        },
+    ]
+
+    valid_records = rxnorm.validate_rxnorm_records(records)
+
+    assert len(valid_records) == 1
+    assert valid_records[0]["rxcui"] == "2045409"
+
+
+def test_validate_rxnorm_records_removes_duplicate_rxcui():
+    record = {
+        "generic_name": "dexamethasone",
+        "brand_name": None,
+        "active_ingredient": "dexamethasone",
+        "rxcui": "2045404",
+        "product_name": "Dexamethasone Injection",
+        "tty": "SCD",
+    }
+
+    records = [record, record.copy()]
+
+    valid_records = rxnorm.validate_rxnorm_records(records)
+
+    assert len(valid_records) == 1
+
+
+def test_validate_rxnorm_records_rejects_branded_product_without_brand():
+    record = {
+        "generic_name": "dexamethasone",
+        "brand_name": None,
+        "active_ingredient": "dexamethasone",
+        "rxcui": "2045409",
+        "product_name": "Dexamethasone Injection",
+        "tty": "SBD",
+    }
+
+    valid_records = rxnorm.validate_rxnorm_records([record])
+
+    assert valid_records == []
