@@ -1,36 +1,48 @@
+
 import re
 
 
 def normalize_drug_name(drug_name):
-    """
-    Normalize a drug name for consistent matching.
-    """
+    """Normalize a medicine name for consistent matching."""
 
     if not drug_name:
         return ""
 
-    normalized_name = drug_name.strip().lower()
-
+    normalized_name = str(drug_name).strip().lower()
     normalized_name = re.sub(r"\s+", " ", normalized_name)
 
     return normalized_name
 
 
+def _to_name_list(value):
+    """Convert a string or list of names into a consistent list."""
+
+    if isinstance(value, str):
+        return [value] if value.strip() else []
+
+    if isinstance(value, (list, tuple, set)):
+        return [
+            str(name).strip()
+            for name in value
+            if name and str(name).strip()
+        ]
+
+    return []
+
+
 def build_drug_name_mapping(records):
-    """
-    Build a mapping between brand names and generic names.
-    """
+    """Build mappings between brand names and generic names."""
 
     drug_mapping = {}
 
     for record in records:
-        brand_names = record.get("brand_name", [])
-        generic_names = record.get("generic_name", [])
+        brand_names = _to_name_list(record.get("brand_name"))
+        generic_names = _to_name_list(record.get("generic_name"))
 
         normalized_generics = [
             normalize_drug_name(name)
             for name in generic_names
-            if name
+            if normalize_drug_name(name)
         ]
 
         for brand_name in brand_names:
@@ -40,23 +52,3 @@ def build_drug_name_mapping(records):
                 drug_mapping[normalized_brand] = normalized_generics[0]
 
     return drug_mapping
-
-
-if __name__ == "__main__":
-    import json
-    from pathlib import Path
-
-    project_root = Path(__file__).resolve().parents[2]
-    data_file = project_root / "data" / "openfda_drug_labels.json"
-
-    with open(data_file, "r", encoding="utf-8") as file:
-        records = json.load(file)
-
-    drug_mapping = build_drug_name_mapping(records)
-
-    print("Drug name normalization completed.")
-    print("Records processed:", len(records))
-    print("Brand-to-generic mappings:", len(drug_mapping))
-
-    for brand_name, generic_name in list(drug_mapping.items())[:5]:
-        print(f"{brand_name} -> {generic_name}")
