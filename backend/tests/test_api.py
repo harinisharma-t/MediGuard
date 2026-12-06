@@ -46,6 +46,44 @@ def test_drug_search_finds_brand_name():
     )
 
 
+def test_drug_search_finds_active_ingredient():
+    response = client.get(
+        "/drugs/search",
+        params={"query": "aflibercept"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["count"] >= 1
+    assert any(
+        drug["active_ingredient"] == "aflibercept"
+        for drug in response.json()["results"]
+    )
+
+
+def test_drug_search_finds_rxnorm_product_name():
+    response = client.get(
+        "/drugs/search",
+        params={"query": "Prefilled Syringe"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["count"] >= 1
+    assert all(
+        "Prefilled Syringe" in drug["product_name"]
+        for drug in response.json()["results"]
+    )
+
+
+def test_drug_search_returns_rxnorm_details():
+    response = client.get(
+        "/drugs/search",
+        params={"query": "2045404"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["count"] == 0
+
+
 def test_drug_search_returns_empty_for_unknown_medicine():
     response = client.get(
         "/drugs/search", params={"query": "unknownmedicine"}

@@ -48,6 +48,9 @@ def health_check():
 
 
 @app.get("/drugs/search")
+
+
+@app.get("/drugs/search")
 def search_drugs(
     query: str = Query(..., min_length=1, max_length=100)
 ):
@@ -66,13 +69,28 @@ def search_drugs(
 
         drugs = connection.execute(
             """
-            SELECT id, generic_name, brand_name, active_ingredient
+            SELECT
+                id,
+                generic_name,
+                brand_name,
+                active_ingredient,
+                rxcui,
+                product_name,
+                product_type
             FROM drugs
             WHERE LOWER(generic_name) LIKE LOWER(?)
                OR LOWER(brand_name) LIKE LOWER(?)
-            ORDER BY generic_name;
+               OR LOWER(active_ingredient) LIKE LOWER(?)
+               OR LOWER(product_name) LIKE LOWER(?)
+            ORDER BY generic_name, brand_name, product_name
+            LIMIT 50;
             """,
-            (search_term, search_term),
+            (
+                search_term,
+                search_term,
+                search_term,
+                search_term,
+            ),
         ).fetchall()
 
     return {
