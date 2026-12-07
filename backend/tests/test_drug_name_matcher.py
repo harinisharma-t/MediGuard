@@ -36,3 +36,52 @@ def test_unknown_drug_returns_no_match():
     )
 
     assert result is None
+
+
+def test_matcher_handles_uppercase_and_extra_spaces():
+    result = find_best_drug_match(
+        "  NAPROXIN  ",
+        KNOWN_DRUGS,
+    )
+
+    assert result is not None
+    assert result["matched_name"] == "naproxen"
+
+
+def test_matcher_rejects_empty_input():
+    assert find_best_drug_match("", KNOWN_DRUGS) is None
+
+
+def test_matcher_rejects_empty_drug_list():
+    assert find_best_drug_match("naproxen", []) is None
+
+
+def test_matcher_returns_similarity_score():
+    result = find_best_drug_match("naproxin", KNOWN_DRUGS)
+
+    assert result is not None
+    assert result["score"] >= 85
+    assert result["score"] <= 100
+
+
+def test_matcher_respects_custom_score_cutoff():
+    result = find_best_drug_match(
+        "naproxin",
+        KNOWN_DRUGS,
+        score_cutoff=99,
+    )
+
+    assert result is None
+
+def test_matcher_rejects_ambiguous_matches():
+    known_drugs = [
+        "metformin",
+        "metformix",
+    ]
+
+    result = find_best_drug_match(
+        "metformi",
+        known_drugs,
+    )
+
+    assert result is None
