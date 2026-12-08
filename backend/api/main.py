@@ -4,6 +4,7 @@ from pathlib import Path
 
 from backend.core.interaction_checker import check_interaction
 from backend.services.ai_explainer import generate_ai_explanation
+from backend.services.brand_generic_mapper import get_generic_ingredients
 
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -47,7 +48,7 @@ def health_check():
     }
 
 
-@app.get("/drugs/search")
+
 
 
 @app.get("/drugs/search")
@@ -93,10 +94,32 @@ def search_drugs(
             ),
         ).fetchall()
 
+        results = []
+
+    for drug in drugs:
+        drug_data = dict(drug)
+
+        brand_name = drug_data["brand_name"]
+        generic_name = drug_data["generic_name"]
+
+        if (
+            brand_name
+            and generic_name
+            and brand_name.strip().casefold()
+            != generic_name.strip().casefold()
+        ):
+            drug_data["generic_ingredients"] = (
+                get_generic_ingredients(brand_name)
+            )
+        else:
+            drug_data["generic_ingredients"] = []
+
+        results.append(drug_data)
+
     return {
         "query": query,
-        "count": len(drugs),
-        "results": [dict(drug) for drug in drugs],
+        "count": len(results),
+        "results": results,
     }
 
 

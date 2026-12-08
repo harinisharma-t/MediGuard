@@ -218,3 +218,30 @@ def test_interaction_explanation_rejects_long_medicine_name():
         json={"drug_a": "A" * 101, "drug_b": "Betadine"},
     )
     assert response.status_code == 422
+
+def test_brand_search_returns_generic_ingredients():
+    response = client.get("/drugs/search?query=Eylea")
+
+    assert response.status_code == 200
+
+    results = response.json()["results"]
+
+    assert len(results) > 0
+    assert any(
+        "aflibercept" in drug["generic_ingredients"]
+        for drug in results
+    )
+
+
+def test_generic_search_has_empty_brand_ingredients():
+    response = client.get("/drugs/search?query=naproxen")
+
+    assert response.status_code == 200
+
+    results = response.json()["results"]
+
+    assert len(results) > 0
+    assert all(
+        drug["generic_ingredients"] == []
+        for drug in results
+    )

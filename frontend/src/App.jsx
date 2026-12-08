@@ -284,6 +284,13 @@ function App() {
                       {medicine.active_ingredient || 'Not available'}
                     </p>
 
+                    <p>
+  <strong>Generic Ingredients:</strong>{' '}
+  {medicine.generic_ingredients?.length
+    ? medicine.generic_ingredients.join(', ')
+    : 'Not available'}
+</p>
+
                     <div className="medicine-actions">
                       <button
                         className="primary-button"
