@@ -284,13 +284,35 @@ function App() {
                       {medicine.active_ingredient || 'Not available'}
                     </p>
 
+
                     <p>
   <strong>Generic Ingredients:</strong>{' '}
   {medicine.generic_ingredients?.length
     ? medicine.generic_ingredients.join(', ')
     : 'Not available'}
 </p>
+{medicine.rxcui && (
+  <p>
+    <strong>RxNorm ID:</strong> {medicine.rxcui}
+  </p>
+)}
 
+{medicine.product_name && (
+  <p>
+    <strong>Product Name:</strong> {medicine.product_name}
+  </p>
+)}
+
+{medicine.product_type && (
+  <p>
+    <strong>Product Type:</strong>{' '}
+    {medicine.product_type === 'SBD'
+      ? 'Semantic Branded Drug (SBD)'
+      : medicine.product_type === 'SCD'
+        ? 'Semantic Clinical Drug (SCD)'
+        : medicine.product_type}
+  </p>
+)}
                     <div className="medicine-actions">
                       <button
                         className="primary-button"
