@@ -245,3 +245,21 @@ def test_generic_search_has_empty_brand_ingredients():
         drug["generic_ingredients"] == []
         for drug in results
     )
+def test_brand_search_returns_rxnorm_product_details():
+    response = client.get("/drugs/search?query=Eylea")
+
+    assert response.status_code == 200
+
+    results = response.json()["results"]
+
+    eylea_products = [
+        drug for drug in results
+        if drug["brand_name"] == "Eylea"
+    ]
+
+    assert len(eylea_products) > 0
+
+    for drug in eylea_products:
+        assert drug["rxcui"]
+        assert drug["product_name"]
+        assert drug["product_type"] == "SBD"
