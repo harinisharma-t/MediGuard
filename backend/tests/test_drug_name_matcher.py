@@ -85,3 +85,12 @@ def test_matcher_rejects_ambiguous_matches():
     )
 
     assert result is None
+
+def test_matcher_handles_punctuation_variations():
+    result = find_best_drug_match(
+        "povidone iodine",
+        ["povidone-iodine"],
+    )
+
+    assert result is not None
+    assert result["matched_name"] == "povidone-iodine"
