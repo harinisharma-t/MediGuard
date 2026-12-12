@@ -94,3 +94,20 @@ def test_matcher_handles_punctuation_variations():
 
     assert result is not None
     assert result["matched_name"] == "povidone-iodine"
+
+
+def test_matcher_handles_duplicate_drug_names():
+    known_drugs = [
+        "naproxen",
+        "Naproxen",
+        "NAPROXEN",
+        "povidone-iodine",
+    ]
+
+    result = find_best_drug_match(
+        "naproxin",
+        known_drugs,
+    )
+
+    assert result is not None
+    assert result["matched_name"].lower() == "naproxen"
