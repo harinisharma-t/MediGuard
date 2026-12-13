@@ -111,3 +111,22 @@ def test_matcher_handles_duplicate_drug_names():
 
     assert result is not None
     assert result["matched_name"].lower() == "naproxen"
+
+
+
+def test_matcher_rejects_none_input():
+    result = find_best_drug_match(
+        None,
+        KNOWN_DRUGS,
+    )
+
+    assert result is None
+
+
+def test_matcher_rejects_whitespace_only_input():
+    result = find_best_drug_match(
+        "     ",
+        KNOWN_DRUGS,
+    )
+
+    assert result is None
