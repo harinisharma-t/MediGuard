@@ -1,4 +1,3 @@
-
 from backend.services.drug_name_normalizer import (
     normalize_drug_name,
     build_drug_name_mapping,
@@ -40,7 +39,7 @@ def test_build_mapping_from_database_strings():
 
     mapping = build_drug_name_mapping(records)
 
-    assert mapping == {"betadine": "povidone-iodine"}
+    assert mapping == {"betadine": "povidone iodine"}
 
 
 def test_build_mapping_handles_missing_names():
@@ -66,3 +65,7 @@ def test_build_mapping_handles_multiple_brands():
         "branda": "medicinea",
         "brandb": "medicinea",
     }
+
+def test_normalize_drug_name_replaces_hyphens_with_spaces():
+    assert normalize_drug_name("Povidone-Iodine") == "povidone iodine"
+    

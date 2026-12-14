@@ -1,4 +1,3 @@
-
 import re
 
 
@@ -9,6 +8,11 @@ def normalize_drug_name(drug_name):
         return ""
 
     normalized_name = str(drug_name).strip().lower()
+
+    # Replace hyphens with spaces.
+    normalized_name = normalized_name.replace("-", " ")
+
+    # Remove extra whitespace.
     normalized_name = re.sub(r"\s+", " ", normalized_name)
 
     return normalized_name
@@ -50,5 +54,4 @@ def build_drug_name_mapping(records):
 
             if normalized_brand and normalized_generics:
                 drug_mapping[normalized_brand] = normalized_generics[0]
-
     return drug_mapping
