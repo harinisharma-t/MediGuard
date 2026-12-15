@@ -9,8 +9,8 @@ def normalize_drug_name(drug_name):
 
     normalized_name = str(drug_name).strip().lower()
 
-    # Replace hyphens with spaces.
-    normalized_name = normalized_name.replace("-", " ")
+    # Replace different dash characters with spaces.
+    normalized_name = re.sub(r"[-–—]", " ", normalized_name)
 
     # Remove extra whitespace.
     normalized_name = re.sub(r"\s+", " ", normalized_name)

@@ -69,3 +69,9 @@ def test_build_mapping_handles_multiple_brands():
 def test_normalize_drug_name_replaces_hyphens_with_spaces():
     assert normalize_drug_name("Povidone-Iodine") == "povidone iodine"
     
+def test_normalize_drug_name_replaces_en_dash():
+    assert normalize_drug_name("Povidone–Iodine") == "povidone iodine"
+
+
+def test_normalize_drug_name_replaces_em_dash():
+    assert normalize_drug_name("Povidone—Iodine") == "povidone iodine"
