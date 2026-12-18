@@ -48,28 +48,26 @@ MediGuard is an educational prototype. It is not intended to diagnose medical co
 ## Project Structure
 
 ```text
+## Project Structure
+
+```text
 MediGuard/
-│
 ├── backend/
 │   ├── api/
 │   ├── core/
 │   ├── services/
 │   ├── tests/
 │   └── utils/
-│
 ├── database/
 │   └── mediguard.db
-│
 ├── data/
 ├── docs/
 │   ├── architecture.md
 │   └── research-notes.md
-│
 ├── frontend/
 │   ├── src/
 │   ├── public/
 │   └── package.json
-│
 ├── logs/
 ├── README.md
 └── requirements.txt
