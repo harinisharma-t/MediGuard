@@ -95,7 +95,12 @@ def generate_ai_explanation(interaction_result):
         IndexError,
         TypeError,
         ValueError,
-    ):
+    ) as error:
+        print(f"NVIDIA AI error: {type(error).__name__}: {error}")
+
+        if isinstance(error, requests.HTTPError):
+            print(f"NVIDIA response: {error.response.text[:1000]}")
+
         return {
             "explanation": fallback,
             "provider": "rule_based",
