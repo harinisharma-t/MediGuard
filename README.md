@@ -45,6 +45,17 @@ MediGuard is an educational prototype. It is not intended to diagnose medical co
 
 **Implementation note:** Allergy matching and risk scoring modules are present in the backend, but they are not currently exposed as separate API endpoints in the application.
 
+## Application Screenshots
+
+### Homepage
+![MediGuard Homepage](docs/screenshots/homepage.png)
+
+### Medicine Search
+![Medicine Search](docs/screenshots/medicine-search.png)
+
+### Interaction Checker
+![Drug Interaction Checker](docs/screenshots/interaction-checker.png)
+
 ## Project Structure
 
 ```text
