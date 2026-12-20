@@ -8,6 +8,7 @@ from backend.services.brand_generic_mapper import get_generic_ingredients
 
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
+from fastapi.middleware.cors import CORSMiddleware
 
 
 DATABASE_FILE = (
@@ -24,6 +25,15 @@ app = FastAPI(
         "and allergy checking API."
     ),
     version="1.0.0",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://mediguard-harini-2026-83slhbpdq-harini-t.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
