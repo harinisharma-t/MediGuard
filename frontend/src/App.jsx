@@ -1,9 +1,13 @@
+
 import { useRef, useState } from 'react'
 import './App.css'
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || '/api'
+).replace(/\/$/, '')
+
 function App() {
   const [showSearch, setShowSearch] = useState(false)
-
   const [query, setQuery] = useState('')
   const searchInputRef = useRef(null)
   const [medicines, setMedicines] = useState([])
@@ -42,7 +46,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `/api/drugs/search?query=${encodeURIComponent(query.trim())}`
+        `${API_BASE_URL}/drugs/search?query=${encodeURIComponent(query.trim())}`
       )
 
       const data = await readJsonResponse(response)
@@ -87,11 +91,11 @@ function App() {
   }
 
   function clearSearch() {
-  setQuery('')
-  setMedicines([])
-  setSearchError('')
-  setSearched(false)
-}
+    setQuery('')
+    setMedicines([])
+    setSearchError('')
+    setSearched(false)
+  }
 
   async function handleExplain(event) {
     event.preventDefault()
@@ -111,16 +115,19 @@ function App() {
     setExplanation(null)
 
     try {
-      const response = await fetch('/api/interactions/explain', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          drug_a: drugA.trim(),
-          drug_b: drugB.trim(),
-        }),
-      })
+      const response = await fetch(
+        `${API_BASE_URL}/interactions/explain`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            drug_a: drugA.trim(),
+            drug_b: drugB.trim(),
+          }),
+        }
+      )
 
       const data = await readJsonResponse(response)
 
@@ -193,6 +200,7 @@ function App() {
 
           <form className="search-form" onSubmit={handleSearch}>
             <span className="search-icon" aria-hidden="true">🔍</span>
+
             <input
               type="text"
               placeholder="Enter medicine name..."
@@ -202,26 +210,29 @@ function App() {
               disabled={loading}
               ref={searchInputRef}
             />
+
             <p className="search-hint">
-  Search using a medicine's generic or brand name.
-</p>
+              Search using a medicine's generic or brand name.
+            </p>
+
             <button
-  type="button"
-  onClick={clearSearch}
-  disabled={loading || !query}
-  aria-label="Clear search"
->
-  ×
-</button>
-{medicines.length > 0 && (
-  <button
-    type="button"
-    onClick={() => searchInputRef.current?.focus()}
-    className="primary-button"
-  >
-    Search Again
-  </button>
-)}
+              type="button"
+              onClick={clearSearch}
+              disabled={loading || !query}
+              aria-label="Clear search"
+            >
+              ×
+            </button>
+
+            {medicines.length > 0 && (
+              <button
+                type="button"
+                onClick={() => searchInputRef.current?.focus()}
+                className="primary-button"
+              >
+                Search Again
+              </button>
+            )}
 
             <button
               className="primary-button"
@@ -231,14 +242,15 @@ function App() {
               {loading ? 'Searching...' : 'Search Medicine'}
             </button>
           </form>
+
           <button
-  className="primary-button"
-  type="button"
-  onClick={clearSearch}
-  disabled={loading}
->
-  Clear Search
-</button>
+            className="primary-button"
+            type="button"
+            onClick={clearSearch}
+            disabled={loading}
+          >
+            Clear Search
+          </button>
 
           {loading && (
             <p className="loading-message" role="status">
@@ -284,35 +296,36 @@ function App() {
                       {medicine.active_ingredient || 'Not available'}
                     </p>
 
-
                     <p>
-  <strong>Generic Ingredients:</strong>{' '}
-  {medicine.generic_ingredients?.length
-    ? medicine.generic_ingredients.join(', ')
-    : 'Not available'}
-</p>
-{medicine.rxcui && (
-  <p>
-    <strong>RxNorm ID:</strong> {medicine.rxcui}
-  </p>
-)}
+                      <strong>Generic Ingredients:</strong>{' '}
+                      {medicine.generic_ingredients?.length
+                        ? medicine.generic_ingredients.join(', ')
+                        : 'Not available'}
+                    </p>
 
-{medicine.product_name && (
-  <p>
-    <strong>Product Name:</strong> {medicine.product_name}
-  </p>
-)}
+                    {medicine.rxcui && (
+                      <p>
+                        <strong>RxNorm ID:</strong> {medicine.rxcui}
+                      </p>
+                    )}
 
-{medicine.product_type && (
-  <p>
-    <strong>Product Type:</strong>{' '}
-    {medicine.product_type === 'SBD'
-      ? 'Semantic Branded Drug (SBD)'
-      : medicine.product_type === 'SCD'
-        ? 'Semantic Clinical Drug (SCD)'
-        : medicine.product_type}
-  </p>
-)}
+                    {medicine.product_name && (
+                      <p>
+                        <strong>Product Name:</strong> {medicine.product_name}
+                      </p>
+                    )}
+
+                    {medicine.product_type && (
+                      <p>
+                        <strong>Product Type:</strong>{' '}
+                        {medicine.product_type === 'SBD'
+                          ? 'Semantic Branded Drug (SBD)'
+                          : medicine.product_type === 'SCD'
+                            ? 'Semantic Clinical Drug (SCD)'
+                            : medicine.product_type}
+                      </p>
+                    )}
+
                     <div className="medicine-actions">
                       <button
                         className="primary-button"
@@ -345,18 +358,18 @@ function App() {
             </p>
 
             <div className="selected-medicines">
-  <h3>Selected Medicines</h3>
+              <h3>Selected Medicines</h3>
 
-  <div className="selected-medicine-item">
-    <strong>Medicine 1:</strong>
-    <span>{drugA || 'Not selected yet'}</span>
-  </div>
+              <div className="selected-medicine-item">
+                <strong>Medicine 1:</strong>
+                <span>{drugA || 'Not selected yet'}</span>
+              </div>
 
-  <div className="selected-medicine-item">
-    <strong>Medicine 2:</strong>
-    <span>{drugB || 'Not selected yet'}</span>
-  </div>
-</div>
+              <div className="selected-medicine-item">
+                <strong>Medicine 2:</strong>
+                <span>{drugB || 'Not selected yet'}</span>
+              </div>
+            </div>
 
             <form className="search-form" onSubmit={handleExplain}>
               <input
@@ -440,12 +453,13 @@ function App() {
                     <strong>Fallback Used:</strong>{' '}
                     {String(explanation.used_fallback)}
                   </p>
+
                   {explanation.used_fallback && (
-  <p className="fallback-notice" role="status">
-    AI service is currently unavailable. This explanation
-    was generated using MediGuard's rule-based fallback system.
-  </p>
-)}
+                    <p className="fallback-notice" role="status">
+                      AI service is currently unavailable. This explanation
+                      was generated using MediGuard's rule-based fallback system.
+                    </p>
+                  )}
                 </div>
 
                 <p className="disclaimer">{explanation.disclaimer}</p>
