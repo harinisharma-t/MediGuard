@@ -22,13 +22,24 @@ function App() {
   const [interactionError, setInteractionError] = useState('')
 
   async function readJsonResponse(response) {
-    const text = await response.text()
+    const responseText = await response.text()
+    let data
 
     try {
-      return text ? JSON.parse(text) : {}
+      data = responseText ? JSON.parse(responseText) : {}
     } catch {
-      throw new Error('Server returned an invalid response. Please try again.')
+      throw new Error(
+        `API returned non-JSON. HTTP ${response.status}. Response: ${responseText.slice(0, 180) || '(empty response)'}`
+      )
     }
+
+    if (!response.ok) {
+      throw new Error(
+        data.detail || data.message || `API request failed with HTTP ${response.status}`
+      )
+    }
+
+    return data
   }
 
   async function handleSearch(event) {
@@ -50,12 +61,6 @@ function App() {
       )
 
       const data = await readJsonResponse(response)
-
-      if (!response.ok) {
-        throw new Error(
-          data.detail || 'Unable to search medicines. Please try again.'
-        )
-      }
 
       const results = Array.isArray(data)
         ? data
@@ -130,11 +135,6 @@ function App() {
       )
 
       const data = await readJsonResponse(response)
-
-      if (!response.ok) {
-        throw new Error(data.detail || 'Unable to check interaction.')
-      }
-
       setExplanation(data)
     } catch (error) {
       setInteractionError(error.message || 'Something went wrong.')
