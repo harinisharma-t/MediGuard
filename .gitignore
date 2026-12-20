@@ -12,6 +12,7 @@ venv/
 
 # Database
 *.db
+!database/mediguard.db
 *.sqlite
 *.sqlite3
 
